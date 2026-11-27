@@ -1,1 +1,3 @@
-report/** linguist-documentation
+*.tex linguist-documentation linguist-detectable=false
+*.bib linguist-documentation linguist-detectable=false
+report/* linguist-documentation
