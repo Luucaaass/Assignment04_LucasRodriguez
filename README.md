@@ -8,9 +8,6 @@
 
 **Author:** Lucas Rodríguez Hernández  
 **Course:** Big Data — Grado en Ciencia e Ingeniería de Datos (ULPGC), Academic Year 2026–2027  
-**Week 12 Submission:** 23–27 November 2026  
-**Repository:** [https://github.com/Luucaaass/Assignment04_LucasRodriguez](https://github.com/Luucaaass/Assignment04_LucasRodriguez)  
-**Deliverables:** [PDF Research Report (`report/Assignment04_Rodriguez_Report.pdf`)](report/Assignment04_Rodriguez_Report.pdf) · [LaTeX Source (`report/report.tex`)](report/report.tex) · [Raw Datasets (`data/`)](data/) · [Summary Tables (`results/`)](results/) · [Figures (`results/figures/`)](results/figures/)
 
 ---
 
