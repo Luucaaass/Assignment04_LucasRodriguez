@@ -1,0 +1,76 @@
+{
+  "timestamp_utc": "2026-11-27T13:15:41.129985+00:00",
+  "execution_environment_label": "LOCAL MULTI-WORKER CONTAINERIZED EXECUTION (1 physical machine)",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "host_python": "3.14.4",
+    "logical_cpus": 16,
+    "total_physical_ram_bytes": 68073553920,
+    "total_physical_ram_gib": 63.4,
+    "cpu_topology_raw": "CPU model: Intel(R) Core(TM) Ultra 9 285H\nCache L1 Data    size=    48 KB line=64 B mask=0x1\nCache L1 Instr   size=    64 KB line=64 B mask=0x1\nCache L2 Unified size=  3072 KB line=64 B mask=0x1\nCache L3 Unified size= 24576 KB line=64 B mask=0x3fff\nCache L1 Data    size=    48 KB line=64 B mask=0x2\nCache L1 Instr   size=    64 KB line=64 B mask=0x2\nCache L2 Unified size=  3072 KB line=64 B mask=0x2\nCache L1 Data    size=    32 KB line=64 B mask=0x4\nCache L1 Instr   size=    64 KB line=64 B mask=0x4\nCache L2 Unified size=  4096 KB line=64 B mask=0x3c\nCache L1 Data    size=    32 KB line=64 B mask=0x8\nCache L1 Instr   size=    64 KB line=64 B mask=0x8\nCache L1 Data    size=    32 KB line=64 B mask=0x10\nCache L1 Instr   size=    64 KB line=64 B mask=0x10\nCache L1 Data    size=    32 KB line=64 B mask=0x20\nCache L1 Instr   size=    64 KB line=64 B mask=0x20\nCache L1 Data    size=    32 KB line=64 B mask=0x40\nCache L1 Instr   size=    64 KB line=64 B mask=0x40\nCache L2 Unified size=  4096 KB line=64 B mask=0x3c0\nCache L1 Data    size=    32 KB line=64 B mask=0x80\nCache L1 Instr   size=    64 KB line=64 B mask=0x80\nCache L1 Data    size=    32 KB line=64 B mask=0x100\nCache L1 Instr   size=    64 KB line=64 B mask=0x100\nCache L1 Data    size=    32 KB line=64 B mask=0x200\nCache L1 Instr   size=    64 KB line=64 B mask=0x200\nCache L1 Data    size=    48 KB line=64 B mask=0x400\nCache L1 Instr   size=    64 KB line=64 B mask=0x400\nCache L2 Unified size=  3072 KB line=64 B mask=0x400\nCache L1 Data    size=    48 KB line=64 B mask=0x800\nCache L1 Instr   size=    64 KB line=64 B mask=0x800\nCache L2 Unified size=  3072 KB line=64 B mask=0x800\nCache L1 Data    size=    48 KB line=64 B mask=0x1000\nCache L1 Instr   size=    64 KB line=64 B mask=0x1000\nCache L2 Unified size=  3072 KB line=64 B mask=0x1000\nCache L1 Data    size=    48 KB line=64 B mask=0x2000\nCache L1 Instr   size=    64 KB line=64 B mask=0x2000\nCache L2 Unified size=  3072 KB line=64 B mask=0x2000\nCache L1 Data    size=    32 KB line=64 B mask=0x4000\nCache L1 Instr   size=    64 KB line=64 B mask=0x4000\nCache L2 Unified size=  2048 KB line=64 B mask=0xc000\nCache L1 Data    size=    32 KB line=64 B mask=0x8000\nCache L1 Instr   size=    64 KB line=64 B mask=0x8000\nPackages: 1\nPhysical cores: 16\nLogical processors: 16\nCores with SMT: 0\nEfficiencyClass 1: 6 cores, 6 logical processors\nEfficiencyClass 0: 10 cores, 10 logical processors",
+    "cpu_model": "Intel(R) Core(TM) Ultra 9 285H",
+    "physical_cores": 16,
+    "logical_processors": 16,
+    "smt_cores": 0
+  },
+  "docker_vm": {
+    "docker_server_version": "29.9.2",
+    "allocated_vcpus": 16,
+    "allocated_ram_bytes": 33338277888,
+    "allocated_ram_gib": 31.05,
+    "os": "Docker Desktop",
+    "kernel_version": "6.18.58.1-microsoft-standard-WSL2",
+    "architecture": "x86_64"
+  },
+  "container_runtime": {
+    "container_os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.29",
+    "python": "3.8.10",
+    "numpy": "1.24.4",
+    "psutil": "6.1.0",
+    "pyspark": "3.5.5",
+    "gcc": "gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+    "java": "openjdk version \"11.0.26\" 2025-01-21",
+    "c_baseline_flags": "-O3 -march=native -fopenmp -std=c11 -Wall -Wextra -lm",
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "blas_config_excerpt": "openblas64__info:\n    libraries = ['openblas64_', 'openblas64_']\n    library_dirs = ['/usr/local/lib']\n    language = c\n    define_macros = [('HAVE_CBLAS', None), ('BLAS_SYMBOL_SUFFIX', '64_'), ('HAVE_BLAS_ILP64', None)]\n    runtime_library_dirs = ['/usr/local/lib']\nblas_ilp64_opt_info:\n    libraries = ['openblas64_', 'openblas64_']\n    library_dirs = ['/usr/local/lib']\n    language = c\n    define_macros = [('HAVE_CBLAS', None), ('BLAS_SYMBOL_SUFFIX', '64_'), ('HAVE_BLAS_ILP64', None)]\n    runti"
+  },
+  "reused_artifacts": {
+    "assignment_02": [
+      "Assignment02_Materials/src/benchmark_a2.c (origin of dense_ijk & xorshift64* PRNG, SEED=42)"
+    ],
+    "assignment_03": [
+      "assignment_03/src/matrix_common.h",
+      "assignment_03/src/matrix_common.c",
+      "assignment_03/src/sequential.c (matmul_sequential_ikj)",
+      "assignment_03/src/parallel_omp.c (matmul_parallel_omp_ikj)",
+      "assignment_03/scripts/cpu_topology.c"
+    ]
+  },
+  "cluster_topology": {
+    "physical_machines": 1,
+    "master_containers": 1,
+    "driver_containers": 1,
+    "worker_containers_tested": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "cores_per_worker_container": 1,
+    "spark_executor_cores": 1,
+    "worker_container_mem_limit": "2560m",
+    "spark_worker_memory": "2g",
+    "spark_executor_memory": "1536m",
+    "driver_container_mem_limit": "6144m",
+    "spark_driver_memory": "3g",
+    "internal_blas_threads_per_worker": 1,
+    "network": "Docker bridge (spark-net) on single host loopback/kernel bridge"
+  }
+}

@@ -1,0 +1,237 @@
+# Local Multi-Worker Apache Spark Standalone Cluster via Docker Compose
+# IMPORTANT ENVIRONMENT LABEL:
+#   All containers run on a SINGLE physical host (local multi-worker containerized
+#   execution). Suitable for investigating framework overhead, serialization,
+#   shuffle mechanics, and process/container isolation; does NOT measure physical
+#   inter-machine network throughput or multi-machine aggregate RAM.
+
+x-spark-worker-common: &spark-worker-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: assignment04-spark:3.5.5
+  command: >
+    /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+    spark://spark-master:7077
+  depends_on:
+    - spark-master
+  networks:
+    - spark-net
+  volumes:
+    - ..:/workspace
+  cpus: "1.0"
+  mem_limit: 2560m
+  environment:
+    SPARK_NO_DAEMONIZE: "true"
+    SPARK_WORKER_CORES: "1"
+    SPARK_WORKER_MEMORY: "2g"
+    SPARK_LOCAL_DIRS: "/tmp/spark-local"
+    OMP_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    NUMEXPR_NUM_THREADS: "1"
+    VECLIB_MAXIMUM_THREADS: "1"
+    PYSPARK_PYTHON: "/usr/bin/python3"
+    PYSPARK_DRIVER_PYTHON: "/usr/bin/python3"
+
+services:
+  spark-master:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: assignment04-spark:3.5.5
+    container_name: spark-master
+    hostname: spark-master
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+      --host spark-master --port 7077 --webui-port 8080
+    ports:
+      - "17077:7077"
+      - "18080:8080"
+    networks:
+      - spark-net
+    volumes:
+      - ..:/workspace
+    cpus: "1.0"
+    mem_limit: 1024m
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_MASTER_HOST: "spark-master"
+
+  spark-driver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: assignment04-spark:3.5.5
+    container_name: spark-driver
+    hostname: spark-driver
+    command: ["sleep", "infinity"]
+    depends_on:
+      - spark-master
+    ports:
+      - "14040:4040"
+    networks:
+      - spark-net
+    volumes:
+      - ..:/workspace
+    # Note: spark-driver is also used to execute the C OpenMP baseline in the same Linux VM,
+    # so we do not cap its CPUs to 2 at container level (Spark itself caps driver execution;
+    # OpenMP explicitly controls thread count via OMP_NUM_THREADS).
+    mem_limit: 6144m
+    environment:
+      SPARK_MASTER_URL: "spark://spark-master:7077"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      PYSPARK_PYTHON: "/usr/bin/python3"
+      PYSPARK_DRIVER_PYTHON: "/usr/bin/python3"
+
+  spark-worker-1:
+    <<: *spark-worker-common
+    container_name: spark-worker-1
+    hostname: spark-worker-1
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "1"
+      SPARK_WORKER_MEMORY: "2g"
+      SPARK_WORKER_WEBUI_PORT: "8081"
+      SPARK_LOCAL_DIRS: "/tmp/spark-local"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      PYSPARK_PYTHON: "/usr/bin/python3"
+      PYSPARK_DRIVER_PYTHON: "/usr/bin/python3"
+
+  spark-worker-2:
+    <<: *spark-worker-common
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "1"
+      SPARK_WORKER_MEMORY: "2g"
+      SPARK_WORKER_WEBUI_PORT: "8082"
+      SPARK_LOCAL_DIRS: "/tmp/spark-local"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      PYSPARK_PYTHON: "/usr/bin/python3"
+      PYSPARK_DRIVER_PYTHON: "/usr/bin/python3"
+
+  spark-worker-3:
+    <<: *spark-worker-common
+    container_name: spark-worker-3
+    hostname: spark-worker-3
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "1"
+      SPARK_WORKER_MEMORY: "2g"
+      SPARK_WORKER_WEBUI_PORT: "8083"
+      SPARK_LOCAL_DIRS: "/tmp/spark-local"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      PYSPARK_PYTHON: "/usr/bin/python3"
+      PYSPARK_DRIVER_PYTHON: "/usr/bin/python3"
+
+  spark-worker-4:
+    <<: *spark-worker-common
+    container_name: spark-worker-4
+    hostname: spark-worker-4
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "1"
+      SPARK_WORKER_MEMORY: "2g"
+      SPARK_WORKER_WEBUI_PORT: "8084"
+      SPARK_LOCAL_DIRS: "/tmp/spark-local"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      PYSPARK_PYTHON: "/usr/bin/python3"
+      PYSPARK_DRIVER_PYTHON: "/usr/bin/python3"
+
+  spark-worker-5:
+    <<: *spark-worker-common
+    container_name: spark-worker-5
+    hostname: spark-worker-5
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "1"
+      SPARK_WORKER_MEMORY: "2g"
+      SPARK_WORKER_WEBUI_PORT: "8085"
+      SPARK_LOCAL_DIRS: "/tmp/spark-local"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      PYSPARK_PYTHON: "/usr/bin/python3"
+      PYSPARK_DRIVER_PYTHON: "/usr/bin/python3"
+
+  spark-worker-6:
+    <<: *spark-worker-common
+    container_name: spark-worker-6
+    hostname: spark-worker-6
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "1"
+      SPARK_WORKER_MEMORY: "2g"
+      SPARK_WORKER_WEBUI_PORT: "8086"
+      SPARK_LOCAL_DIRS: "/tmp/spark-local"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      PYSPARK_PYTHON: "/usr/bin/python3"
+      PYSPARK_DRIVER_PYTHON: "/usr/bin/python3"
+
+  spark-worker-7:
+    <<: *spark-worker-common
+    container_name: spark-worker-7
+    hostname: spark-worker-7
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "1"
+      SPARK_WORKER_MEMORY: "2g"
+      SPARK_WORKER_WEBUI_PORT: "8087"
+      SPARK_LOCAL_DIRS: "/tmp/spark-local"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      PYSPARK_PYTHON: "/usr/bin/python3"
+      PYSPARK_DRIVER_PYTHON: "/usr/bin/python3"
+
+  spark-worker-8:
+    <<: *spark-worker-common
+    container_name: spark-worker-8
+    hostname: spark-worker-8
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "1"
+      SPARK_WORKER_MEMORY: "2g"
+      SPARK_WORKER_WEBUI_PORT: "8088"
+      SPARK_LOCAL_DIRS: "/tmp/spark-local"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      PYSPARK_PYTHON: "/usr/bin/python3"
+      PYSPARK_DRIVER_PYTHON: "/usr/bin/python3"
+
+networks:
+  spark-net:
+    driver: bridge

@@ -1,0 +1,79 @@
+=== Assignment 4 — Measured Execution Environment Metadata ===
+timestamp_utc: 2026-11-27T13:15:41.129985+00:00
+environment_label: LOCAL MULTI-WORKER CONTAINERIZED EXECUTION (1 physical machine)
+
+--- Physical Host ---
+platform: Windows-11-10.0.26300-SP0
+cpu_model: Intel(R) Core(TM) Ultra 9 285H
+physical_cores: 16
+logical_processors: 16
+smt_cores: 0
+total_physical_ram_gib: 63.4 (68073553920 bytes)
+
+--- Docker Desktop WSL2 VM ---
+docker_version: 29.9.2
+vm_vcpus: 16
+vm_ram_gib: 31.05 (33338277888 bytes)
+vm_kernel: 6.18.58.1-microsoft-standard-WSL2
+
+--- Container Runtime (spark-driver / spark-worker-*) ---
+container_os: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.29
+pyspark: 3.5.5
+java: openjdk version "11.0.26" 2025-01-21
+python: 3.8.10
+numpy: 1.24.4
+psutil: 6.1.0
+gcc: gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+c_baseline_flags: -O3 -march=native -fopenmp -std=c11 -Wall -Wextra -lm
+thread_env: {'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'NUMEXPR_NUM_THREADS': '1', 'VECLIB_MAXIMUM_THREADS': '1'}
+
+--- Physical CPU Topology Raw Output ---
+CPU model: Intel(R) Core(TM) Ultra 9 285H
+Cache L1 Data    size=    48 KB line=64 B mask=0x1
+Cache L1 Instr   size=    64 KB line=64 B mask=0x1
+Cache L2 Unified size=  3072 KB line=64 B mask=0x1
+Cache L3 Unified size= 24576 KB line=64 B mask=0x3fff
+Cache L1 Data    size=    48 KB line=64 B mask=0x2
+Cache L1 Instr   size=    64 KB line=64 B mask=0x2
+Cache L2 Unified size=  3072 KB line=64 B mask=0x2
+Cache L1 Data    size=    32 KB line=64 B mask=0x4
+Cache L1 Instr   size=    64 KB line=64 B mask=0x4
+Cache L2 Unified size=  4096 KB line=64 B mask=0x3c
+Cache L1 Data    size=    32 KB line=64 B mask=0x8
+Cache L1 Instr   size=    64 KB line=64 B mask=0x8
+Cache L1 Data    size=    32 KB line=64 B mask=0x10
+Cache L1 Instr   size=    64 KB line=64 B mask=0x10
+Cache L1 Data    size=    32 KB line=64 B mask=0x20
+Cache L1 Instr   size=    64 KB line=64 B mask=0x20
+Cache L1 Data    size=    32 KB line=64 B mask=0x40
+Cache L1 Instr   size=    64 KB line=64 B mask=0x40
+Cache L2 Unified size=  4096 KB line=64 B mask=0x3c0
+Cache L1 Data    size=    32 KB line=64 B mask=0x80
+Cache L1 Instr   size=    64 KB line=64 B mask=0x80
+Cache L1 Data    size=    32 KB line=64 B mask=0x100
+Cache L1 Instr   size=    64 KB line=64 B mask=0x100
+Cache L1 Data    size=    32 KB line=64 B mask=0x200
+Cache L1 Instr   size=    64 KB line=64 B mask=0x200
+Cache L1 Data    size=    48 KB line=64 B mask=0x400
+Cache L1 Instr   size=    64 KB line=64 B mask=0x400
+Cache L2 Unified size=  3072 KB line=64 B mask=0x400
+Cache L1 Data    size=    48 KB line=64 B mask=0x800
+Cache L1 Instr   size=    64 KB line=64 B mask=0x800
+Cache L2 Unified size=  3072 KB line=64 B mask=0x800
+Cache L1 Data    size=    48 KB line=64 B mask=0x1000
+Cache L1 Instr   size=    64 KB line=64 B mask=0x1000
+Cache L2 Unified size=  3072 KB line=64 B mask=0x1000
+Cache L1 Data    size=    48 KB line=64 B mask=0x2000
+Cache L1 Instr   size=    64 KB line=64 B mask=0x2000
+Cache L2 Unified size=  3072 KB line=64 B mask=0x2000
+Cache L1 Data    size=    32 KB line=64 B mask=0x4000
+Cache L1 Instr   size=    64 KB line=64 B mask=0x4000
+Cache L2 Unified size=  2048 KB line=64 B mask=0xc000
+Cache L1 Data    size=    32 KB line=64 B mask=0x8000
+Cache L1 Instr   size=    64 KB line=64 B mask=0x8000
+Packages: 1
+Physical cores: 16
+Logical processors: 16
+Cores with SMT: 0
+EfficiencyClass 1: 6 cores, 6 logical processors
+EfficiencyClass 0: 10 cores, 10 logical processors

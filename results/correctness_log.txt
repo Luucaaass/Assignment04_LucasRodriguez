@@ -1,0 +1,140 @@
+=== Assignment 4 — Pre-Benchmark Correctness Verification Suite ===
+Tolerances: atol=1.0e-09, rtol=1.0e-09 (IEEE-754 float64, u=1.11e-16)
+Test sizes: [16, 64, 67, 128] (includes prime n=67 for uneven edge-block validation)
+
+[PASS] C and Python xorshift64* PRNG match bit-for-bit (n=16, seed=42)
+[OK]   n=  16 generated A_16.bin & B_16.bin (0.00 MiB each)
+[PASS] sequential_ijk (p=1) | Identity A*I                    | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Identity I*A                    | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Zero A*0                        | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Zero 0*A                        | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Random A*B                      | n= 16 | max_abs_err=8.882e-16 | max_rel_err=5.551e-16 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Identity A*I                    | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Identity I*A                    | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Zero A*0                        | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Zero 0*A                        | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Random A*B                      | n= 16 | max_abs_err=8.882e-16 | max_rel_err=5.551e-16 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Identity A*I                      | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Identity I*A                      | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Zero A*0                          | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Zero 0*A                          | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Random A*B                        | n= 16 | max_abs_err=8.882e-16 | max_rel_err=5.551e-16 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] numpy_blas_1t | Identity A*I                           | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] numpy_blas_1t | Zero A*0                               | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] numpy_blas_1t | Random A*B                             | n= 16 | max_abs_err=8.882e-16 | max_rel_err=5.551e-16 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Identity A*I                    | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Identity I*A                    | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Zero A*0                        | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Zero 0*A                        | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Random A*B                      | n= 64 | max_abs_err=3.553e-15 | max_rel_err=2.554e-15 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Identity A*I                    | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Identity I*A                    | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Zero A*0                        | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Zero 0*A                        | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Random A*B                      | n= 64 | max_abs_err=3.553e-15 | max_rel_err=2.554e-15 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Identity A*I                      | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Identity I*A                      | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Zero A*0                          | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Zero 0*A                          | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Random A*B                        | n= 64 | max_abs_err=3.553e-15 | max_rel_err=2.554e-15 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] numpy_blas_1t | Identity A*I                           | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] numpy_blas_1t | Zero A*0                               | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] numpy_blas_1t | Random A*B                             | n= 64 | max_abs_err=3.553e-15 | max_rel_err=2.554e-15 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Identity A*I                    | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Identity I*A                    | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Zero A*0                        | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Zero 0*A                        | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Random A*B                      | n= 67 | max_abs_err=4.441e-15 | max_rel_err=2.165e-15 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Identity A*I                    | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Identity I*A                    | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Zero A*0                        | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Zero 0*A                        | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Random A*B                      | n= 67 | max_abs_err=4.441e-15 | max_rel_err=2.165e-15 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Identity A*I                      | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Identity I*A                      | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Zero A*0                          | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Zero 0*A                          | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Random A*B                        | n= 67 | max_abs_err=4.441e-15 | max_rel_err=2.165e-15 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] numpy_blas_1t | Identity A*I                           | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] numpy_blas_1t | Zero A*0                               | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] numpy_blas_1t | Random A*B                             | n= 67 | max_abs_err=2.665e-15 | max_rel_err=2.165e-15 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Identity A*I                    | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Identity I*A                    | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Zero A*0                        | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Zero 0*A                        | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ijk (p=1) | Random A*B                      | n=128 | max_abs_err=6.217e-15 | max_rel_err=4.441e-15 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Identity A*I                    | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Identity I*A                    | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Zero A*0                        | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Zero 0*A                        | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] sequential_ikj (p=1) | Random A*B                      | n=128 | max_abs_err=6.217e-15 | max_rel_err=4.441e-15 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Identity A*I                      | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Identity I*A                      | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Zero A*0                          | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Zero 0*A                          | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] parallel_omp (p=4) | Random A*B                        | n=128 | max_abs_err=6.217e-15 | max_rel_err=4.441e-15 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] numpy_blas_1t | Identity A*I                           | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] numpy_blas_1t | Zero A*0                               | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] numpy_blas_1t | Random A*B                             | n=128 | max_abs_err=6.217e-15 | max_rel_err=4.441e-15 (atol=1.0e-09, rtol=1.0e-09)
+[PASS] spark_block2d (W=1, g=4) | Identity A*I                | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Identity I*A                | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Zero A*0                    | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Zero 0*A                    | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Random A*B                  | n= 16 | max_abs_err=8.882e-16 | max_rel_err=6.178e-16 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Identity A*I                | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Identity I*A                | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Zero A*0                    | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Zero 0*A                    | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Random A*B                  | n= 64 | max_abs_err=5.329e-15 | max_rel_err=2.248e-15 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Identity A*I                | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Identity I*A                | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Zero A*0                    | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Zero 0*A                    | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Random A*B                  | n= 67 | max_abs_err=5.329e-15 | max_rel_err=2.776e-15 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Identity A*I                | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Identity I*A                | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Zero A*0                    | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Zero 0*A                    | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=1, g=4) | Random A*B                  | n=128 | max_abs_err=1.421e-14 | max_rel_err=5.218e-15 | hosts=1/1 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Identity A*I                | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Identity I*A                | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Zero A*0                    | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Zero 0*A                    | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Random A*B                  | n= 16 | max_abs_err=8.882e-16 | max_rel_err=6.178e-16 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Identity A*I                | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Identity I*A                | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Zero A*0                    | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Zero 0*A                    | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Random A*B                  | n= 64 | max_abs_err=5.329e-15 | max_rel_err=2.248e-15 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Identity A*I                | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Identity I*A                | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Zero A*0                    | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Zero 0*A                    | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Random A*B                  | n= 67 | max_abs_err=5.329e-15 | max_rel_err=2.776e-15 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Identity A*I                | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Identity I*A                | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Zero A*0                    | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Zero 0*A                    | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=2, g=4) | Random A*B                  | n=128 | max_abs_err=1.421e-14 | max_rel_err=5.218e-15 | hosts=2/2 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Identity A*I                | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Identity I*A                | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Zero A*0                    | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Zero 0*A                    | n= 16 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Random A*B                  | n= 16 | max_abs_err=8.882e-16 | max_rel_err=6.178e-16 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Identity A*I                | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Identity I*A                | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Zero A*0                    | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Zero 0*A                    | n= 64 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Random A*B                  | n= 64 | max_abs_err=5.329e-15 | max_rel_err=2.248e-15 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Identity A*I                | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Identity I*A                | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Zero A*0                    | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Zero 0*A                    | n= 67 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Random A*B                  | n= 67 | max_abs_err=5.329e-15 | max_rel_err=2.776e-15 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Identity A*I                | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Identity I*A                | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Zero A*0                    | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Zero 0*A                    | n=128 | max_abs_err=0.000e+00 | max_rel_err=0.000e+00 | hosts=4/4 | blas_thr=['1']
+[PASS] spark_block2d (W=4, g=4) | Random A*B                  | n=128 | max_abs_err=1.421e-14 | max_rel_err=5.218e-15 | hosts=4/4 | blas_thr=['1']
+
+SUMMARY: 132/132 correctness checks PASSED.

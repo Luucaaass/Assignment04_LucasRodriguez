@@ -1,0 +1,42 @@
+# Compiled binaries and object files
+*.exe
+*.o
+*.obj
+*.out
+*.so
+/c_baselines
+/cpu_topology
+
+# Local delivery archives & root duplicate PDF (keep report/Assignment04_Rodriguez_Report.pdf tracked)
+*.zip
+Assignment04_Rodriguez_Materials.zip
+/Assignment04_Rodriguez_Report.pdf
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Generated shared input/output binary matrices (up to 800 MiB each; regenerable via README instructions)
+data/inputs/
+data/outputs/
+
+# Large Spark raw event logs (regenerated during benchmark execution)
+data/spark_events/
+
+# LaTeX intermediate build artifacts
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/figures/
+
+# OS artifacts
+.DS_Store
+Thumbs.db

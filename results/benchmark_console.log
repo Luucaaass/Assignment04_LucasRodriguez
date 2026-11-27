@@ -1,0 +1,154 @@
+=== Step 0: Generating Shared Input Matrices ([256, 512, 1024, 1536, 2048, 2580, 3072, 3251, 3870, 4096, 4877, 6144, 8192]) ===
+[OK]   n= 256 generated A_256.bin & B_256.bin (0.50 MiB each)
+[OK]   n= 512 generated A_512.bin & B_512.bin (2.00 MiB each)
+[OK]   n=1024 generated A_1024.bin & B_1024.bin (8.00 MiB each)
+[OK]   n=1536 generated A_1536.bin & B_1536.bin (18.00 MiB each)
+[OK]   n=2048 generated A_2048.bin & B_2048.bin (32.00 MiB each)
+[OK]   n=2580 generated A_2580.bin & B_2580.bin (50.78 MiB each)
+[OK]   n=3072 generated A_3072.bin & B_3072.bin (72.00 MiB each)
+[OK]   n=3251 generated A_3251.bin & B_3251.bin (80.64 MiB each)
+[OK]   n=3870 generated A_3870.bin & B_3870.bin (114.26 MiB each)
+[OK]   n=4096 generated A_4096.bin & B_4096.bin (128.00 MiB each)
+[OK]   n=4877 generated A_4877.bin & B_4877.bin (181.47 MiB each)
+[OK]   n=6144 generated A_6144.bin & B_6144.bin (288.00 MiB each)
+[OK]   n=8192 generated A_8192.bin & B_8192.bin (512.00 MiB each)
+
+=== Experiment 1: Cross-Method Comparison ===
+  [OK] sequential_ijk   n= 256 p= 1 | med_e2e=  0.0438s | med_kern=  0.0250s | rss=11204 KB
+  [OK] sequential_ikj   n= 256 p= 1 | med_e2e=  0.0179s | med_kern=  0.0041s | rss=11208 KB
+  [OK] parallel_omp     n= 256 p= 8 | med_e2e=  0.0150s | med_kern=  0.0009s | rss=10640 KB
+  [OK] parallel_omp     n= 256 p=16 | med_e2e=  0.0267s | med_kern=  0.0070s | rss=10444 KB
+  [OK] numpy_blas_1t    n= 256 p= 1 | med_e2e=  0.0214s | med_kern=  0.0022s | rss=31992 KB
+[SAVED] 25 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] sequential_ijk   n= 512 p= 1 | med_e2e=  0.2833s | med_kern=  0.2265s | rss=38492 KB
+  [OK] sequential_ikj   n= 512 p= 1 | med_e2e=  0.1044s | med_kern=  0.0448s | rss=38636 KB
+  [OK] parallel_omp     n= 512 p= 8 | med_e2e=  0.0456s | med_kern=  0.0107s | rss=38652 KB
+  [OK] parallel_omp     n= 512 p=16 | med_e2e=  0.0542s | med_kern=  0.0106s | rss=38416 KB
+  [OK] numpy_blas_1t    n= 512 p= 1 | med_e2e=  0.0788s | med_kern=  0.0204s | rss=36832 KB
+[SAVED] 50 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] sequential_ijk   n=1024 p= 1 | med_e2e=  7.0215s | med_kern=  6.8958s | rss=149164 KB
+  [OK] sequential_ikj   n=1024 p= 1 | med_e2e=  0.5818s | med_kern=  0.3615s | rss=149516 KB
+  [OK] parallel_omp     n=1024 p= 8 | med_e2e=  0.2148s | med_kern=  0.0573s | rss=149040 KB
+  [OK] parallel_omp     n=1024 p=16 | med_e2e=  0.2434s | med_kern=  0.0533s | rss=149264 KB
+  [OK] numpy_blas_1t    n=1024 p= 1 | med_e2e=  0.3521s | med_kern=  0.1376s | rss=56324 KB
+[SAVED] 75 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] sequential_ijk   n=1536 p= 1 | med_e2e= 24.2097s | med_kern= 23.7903s | rss=333072 KB
+  [OK] sequential_ikj   n=1536 p= 1 | med_e2e=  2.5237s | med_kern=  2.2098s | rss=333380 KB
+  [OK] parallel_omp     n=1536 p= 8 | med_e2e=  0.7534s | med_kern=  0.4300s | rss=333244 KB
+  [OK] parallel_omp     n=1536 p=16 | med_e2e=  0.6241s | med_kern=  0.2888s | rss=333712 KB
+  [OK] numpy_blas_1t    n=1536 p= 1 | med_e2e=  0.8728s | med_kern=  0.4686s | rss=87484 KB
+[SAVED] 100 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] sequential_ijk   n=2048 p= 1 | med_e2e= 49.6567s | med_kern= 49.2100s | rss=99908 KB
+  [OK] sequential_ikj   n=2048 p= 1 | med_e2e=  5.5900s | med_kern=  5.1373s | rss=100148 KB
+  [OK] parallel_omp     n=2048 p= 8 | med_e2e=  1.8762s | med_kern=  1.4459s | rss=100036 KB
+  [OK] parallel_omp     n=2048 p=16 | med_e2e=  1.3258s | med_kern=  0.9278s | rss=100088 KB
+  [OK] numpy_blas_1t    n=2048 p= 1 | med_e2e=  1.3798s | med_kern=  0.9518s | rss=131176 KB
+[SAVED] 125 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [TIMEOUT] sequential_ijk   n=3072 exceeded 120s per-run budget
+  [OK] sequential_ikj   n=3072 p= 1 | med_e2e= 18.9641s | med_kern= 17.9933s | rss=223168 KB
+  [OK] parallel_omp     n=3072 p= 8 | med_e2e=  5.0420s | med_kern=  3.9852s | rss=222948 KB
+  [OK] parallel_omp     n=3072 p=16 | med_e2e=  3.7282s | med_kern=  2.5158s | rss=223312 KB
+  [OK] numpy_blas_1t    n=3072 p= 1 | med_e2e=  4.4778s | med_kern=  3.3599s | rss=254860 KB
+[SAVED] 146 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] sequential_ikj   n=4096 p= 1 | med_e2e= 47.4315s | med_kern= 43.6309s | rss=395008 KB
+  [OK] parallel_omp     n=4096 p= 8 | med_e2e= 11.0024s | med_kern=  9.0000s | rss=395052 KB
+  [OK] parallel_omp     n=4096 p=16 | med_e2e=  8.9832s | med_kern=  6.8786s | rss=395088 KB
+  [OK] numpy_blas_1t    n=4096 p= 1 | med_e2e=  9.9151s | med_kern=  7.9301s | rss=427552 KB
+[SAVED] 167 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n= 256 W= 4 g=4 | med_e2e=  1.4912s | shuf_w=    4.0 MiB | rem_r=    2.5 MiB | w_mem=470.5 MiB
+[SAVED] 172 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n= 512 W= 4 g=4 | med_e2e=  1.5196s | shuf_w=   16.0 MiB | rem_r=   10.6 MiB | w_mem=474.5 MiB
+[SAVED] 177 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n=1024 W= 4 g=4 | med_e2e=  1.7262s | shuf_w=   64.1 MiB | rem_r=   39.5 MiB | w_mem=485.7 MiB
+[SAVED] 182 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n=1536 W= 4 g=4 | med_e2e=  2.3616s | shuf_w=  144.1 MiB | rem_r=   98.0 MiB | w_mem=542.5 MiB
+[SAVED] 187 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n=2048 W= 4 g=4 | med_e2e=  3.0030s | shuf_w=  256.2 MiB | rem_r=  174.1 MiB | w_mem=573.0 MiB
+[SAVED] 192 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n=3072 W= 4 g=4 | med_e2e=  5.4151s | shuf_w=  576.4 MiB | rem_r=  396.3 MiB | w_mem=649.6 MiB
+[SAVED] 197 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n=4096 W= 4 g=4 | med_e2e=  8.1226s | shuf_w= 1024.7 MiB | rem_r=  688.5 MiB | w_mem=781.3 MiB
+[SAVED] 202 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n= 256 W= 8 g=4 | med_e2e=  1.0911s | shuf_w=    4.0 MiB | rem_r=    2.9 MiB | w_mem=457.7 MiB
+[SAVED] 207 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n= 512 W= 8 g=4 | med_e2e=  1.1474s | shuf_w=   16.0 MiB | rem_r=   11.5 MiB | w_mem=473.7 MiB
+[SAVED] 212 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n=1024 W= 8 g=4 | med_e2e=  1.3885s | shuf_w=   64.1 MiB | rem_r=   47.6 MiB | w_mem=471.3 MiB
+[SAVED] 217 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n=1536 W= 8 g=4 | med_e2e=  1.6873s | shuf_w=  144.1 MiB | rem_r=  103.6 MiB | w_mem=493.1 MiB
+[SAVED] 222 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n=2048 W= 8 g=4 | med_e2e=  2.1596s | shuf_w=  256.2 MiB | rem_r=  188.1 MiB | w_mem=536.9 MiB
+[SAVED] 227 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n=3072 W= 8 g=4 | med_e2e=  3.6868s | shuf_w=  576.4 MiB | rem_r=  414.3 MiB | w_mem=618.4 MiB
+[SAVED] 232 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+  [OK] spark_block2d    n=4096 W= 8 g=4 | med_e2e=  6.0421s | shuf_w= 1024.7 MiB | rem_r=  736.5 MiB | w_mem=721.8 MiB
+[SAVED] 237 rows -> C:\Universidad\03 BD\assignment_04\data\raw_comparison.csv
+
+=== Experiment 2: Strong Scaling & Limit Probe ===
+  [OK] spark_block2d    n=2048 W= 1 g=4 | med_e2e= 10.8338s | shuf_w=  256.2 MiB | rem_r=    0.0 MiB | w_mem=570.6 MiB
+[SAVED] 5 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+  [OK] spark_block2d    n=2048 W= 2 g=4 | med_e2e=  5.0602s | shuf_w=  256.2 MiB | rem_r=  144.1 MiB | w_mem=595.8 MiB
+[SAVED] 10 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+  [OK] spark_block2d    n=2048 W= 4 g=4 | med_e2e=  3.3931s | shuf_w=  256.2 MiB | rem_r=  168.1 MiB | w_mem=581.4 MiB
+[SAVED] 15 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+  [OK] spark_block2d    n=2048 W= 8 g=4 | med_e2e=  2.2523s | shuf_w=  256.2 MiB | rem_r=  188.1 MiB | w_mem=521.9 MiB
+[SAVED] 20 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+  [OK] spark_block2d    n=4096 W= 1 g=4 | med_e2e= 43.0913s | shuf_w= 1024.7 MiB | rem_r=    0.0 MiB | w_mem=693.0 MiB
+[SAVED] 25 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+  [OK] spark_block2d    n=4096 W= 2 g=4 | med_e2e= 19.3551s | shuf_w= 1024.7 MiB | rem_r=  512.3 MiB | w_mem=803.4 MiB
+[SAVED] 30 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+  [OK] spark_block2d    n=4096 W= 4 g=4 | med_e2e=  9.1359s | shuf_w= 1024.7 MiB | rem_r=  712.5 MiB | w_mem=769.1 MiB
+[SAVED] 35 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+  [OK] spark_block2d    n=4096 W= 8 g=4 | med_e2e=  6.1038s | shuf_w= 1024.7 MiB | rem_r=  744.5 MiB | w_mem=707.6 MiB
+[SAVED] 40 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+  [OK] spark_block2d    n=6144 W= 1 g=4 | med_e2e= 99.6954s | shuf_w= 2305.5 MiB | rem_r=    0.0 MiB | w_mem=2160.64 MiB
+[SAVED] 45 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+  [OK] spark_block2d    n=6144 W= 2 g=4 | med_e2e= 42.5848s | shuf_w= 2305.5 MiB | rem_r= 1152.8 MiB | w_mem=1090.56 MiB
+[SAVED] 50 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+  [OK] spark_block2d    n=6144 W= 4 g=4 | med_e2e= 19.1522s | shuf_w= 2305.5 MiB | rem_r= 1585.0 MiB | w_mem=1060.86 MiB
+[SAVED] 55 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+  [OK] spark_block2d    n=6144 W= 8 g=4 | med_e2e= 14.1200s | shuf_w= 2305.5 MiB | rem_r= 1711.1 MiB | w_mem=960.5 MiB
+[SAVED] 60 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+
+--- Limit Probe: Attempting n = 8192 (W = 8, then W = 4) ---
+  [OK] spark_block2d    n=8192 W= 8 g=4 | med_e2e= 28.4325s | shuf_w= 4098.7 MiB | rem_r= 3074.0 MiB | w_mem=1166.34 MiB
+[SAVED] 63 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+  [OK] spark_block2d    n=8192 W= 4 g=4 | med_e2e= 40.5430s | shuf_w= 4098.7 MiB | rem_r= 2433.6 MiB | w_mem=1256.45 MiB
+[SAVED] 66 rows -> C:\Universidad\03 BD\assignment_04\data\raw_strong_scaling.csv
+
+=== Experiment 3: Weak Scaling (Iso-Work O(n^3)/W) ===
+  [OK] spark_block2d    n=2048 W= 1 g=4 | med_e2e= 11.1757s | shuf_w=  256.2 MiB | rem_r=    0.0 MiB | w_mem=547.1 MiB
+[SAVED] 5 rows -> C:\Universidad\03 BD\assignment_04\data\raw_weak_scaling.csv
+  [OK] spark_block2d    n=2580 W= 2 g=4 | med_e2e=  6.6025s | shuf_w=  406.6 MiB | rem_r=  203.3 MiB | w_mem=687.3 MiB
+[SAVED] 10 rows -> C:\Universidad\03 BD\assignment_04\data\raw_weak_scaling.csv
+  [OK] spark_block2d    n=3251 W= 4 g=4 | med_e2e=  6.0142s | shuf_w=  645.5 MiB | rem_r=  423.6 MiB | w_mem=684.2 MiB
+[SAVED] 15 rows -> C:\Universidad\03 BD\assignment_04\data\raw_weak_scaling.csv
+  [OK] spark_block2d    n=4096 W= 8 g=4 | med_e2e=  6.1566s | shuf_w= 1024.7 MiB | rem_r=  752.5 MiB | w_mem=732.5 MiB
+[SAVED] 20 rows -> C:\Universidad\03 BD\assignment_04\data\raw_weak_scaling.csv
+  [OK] spark_block2d    n=3072 W= 1 g=4 | med_e2e= 22.3159s | shuf_w=  576.4 MiB | rem_r=    0.0 MiB | w_mem=632.1 MiB
+[SAVED] 25 rows -> C:\Universidad\03 BD\assignment_04\data\raw_weak_scaling.csv
+  [OK] spark_block2d    n=3870 W= 2 g=4 | med_e2e= 14.7781s | shuf_w=  914.7 MiB | rem_r=  457.3 MiB | w_mem=785.3 MiB
+[SAVED] 30 rows -> C:\Universidad\03 BD\assignment_04\data\raw_weak_scaling.csv
+  [OK] spark_block2d    n=4877 W= 4 g=4 | med_e2e= 11.4534s | shuf_w= 1452.7 MiB | rem_r=  987.3 MiB | w_mem=881.6 MiB
+[SAVED] 35 rows -> C:\Universidad\03 BD\assignment_04\data\raw_weak_scaling.csv
+  [OK] spark_block2d    n=6144 W= 8 g=4 | med_e2e= 14.0822s | shuf_w= 2305.5 MiB | rem_r= 1711.1 MiB | w_mem=955.3 MiB
+[SAVED] 40 rows -> C:\Universidad\03 BD\assignment_04\data\raw_weak_scaling.csv
+
+=== Experiment 4: Block-Grid Granularity Diagnostic (n=2048, W=4) ===
+  [OK] spark_block2d    n=2048 W= 4 g=2 | med_e2e=  1.8277s | shuf_w=  128.1 MiB | rem_r=   80.1 MiB | w_mem=629.9 MiB
+[SAVED] 5 rows -> C:\Universidad\03 BD\assignment_04\data\raw_grid_sensitivity.csv
+  [OK] spark_block2d    n=2048 W= 4 g=4 | med_e2e=  3.2628s | shuf_w=  256.2 MiB | rem_r=  178.1 MiB | w_mem=550.7 MiB
+[SAVED] 10 rows -> C:\Universidad\03 BD\assignment_04\data\raw_grid_sensitivity.csv
+  [OK] spark_block2d    n=2048 W= 4 g=8 | med_e2e=  6.1660s | shuf_w=  512.5 MiB | rem_r=  347.4 MiB | w_mem=623.2 MiB
+[SAVED] 15 rows -> C:\Universidad\03 BD\assignment_04\data\raw_grid_sensitivity.csv
+
+=== Cross-Method Checksum Consistency Audit ===
+  n= 256 |  35 runs | checksum spread=0.000e+00
+  n= 512 |  35 runs | checksum spread=0.000e+00
+  n=1024 |  35 runs | checksum spread=0.000e+00
+  n=1536 |  35 runs | checksum spread=0.000e+00
+  n=2048 |  35 runs | checksum spread=0.000e+00
+  n=3072 |  30 runs | checksum spread=0.000e+00
+  n=4096 |  30 runs | checksum spread=0.000e+00
+
+[DONE] All Phase 3 experimental blocks completed.
