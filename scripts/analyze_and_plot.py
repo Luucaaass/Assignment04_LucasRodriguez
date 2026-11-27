@@ -187,14 +187,14 @@ def summarize_dataframe(df: pd.DataFrame, group_cols: list) -> pd.DataFrame:
 
 def save_fig(fig, stem: str):
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURES_DIR / f"{stem}.png", dpi=300, bbox_inches="tight")
-    fig.savefig(FIGURES_DIR / f"{stem}.pdf", bbox_inches="tight")
+    fig.savefig(FIGURES_DIR / f"{stem}.png", dpi=300, bbox_inches="tight", pad_inches=0.14)
+    fig.savefig(FIGURES_DIR / f"{stem}.pdf", bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
     print(f"[PLOT] Saved {stem}.png and {stem}.pdf")
 
 
 def plot_fig1_comparison(sum_comp: pd.DataFrame):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.8))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.0))
 
     series_defs = [
         ("sequential_ijk", 1, 1, "C Sequential ijk (A1/A2 basic, 1 thr)", PALETTE["sequential_ijk"], "o", "-"),
@@ -273,19 +273,19 @@ def plot_fig1_comparison(sum_comp: pd.DataFrame):
     ax2.tick_params(axis="x", rotation=25)
     ax2.set_xlabel("Matrix Dimension $n$ ($n \\times n$ float64)")
     ax2.set_ylabel("Peak Memory [MiB] (RSS for C/NumPy; Container for Spark)")
-    ax2.set_title("(b) Memory Footprint: Single-Process RSS vs. Spark Worker Container")
+    ax2.set_title("(b) Peak Memory: Process RSS vs. Worker Container")
     ax2.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=7.3)
 
     fig.suptitle(
         "Cross-Method Comparison on Shared float64 Inputs (Local Single-Host Execution)",
-        fontsize=12, fontweight="bold", y=1.02,
+        fontsize=12, fontweight="bold", y=0.98,
     )
-    fig.tight_layout()
+    fig.tight_layout(rect=[0, 0, 1, 0.92])
     save_fig(fig, "fig1_method_comparison")
 
 
 def plot_fig2_strong_scaling(sum_strong: pd.DataFrame):
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14.5, 4.4))
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14.6, 4.7))
     workers_ticks = [1, 2, 4, 8]
 
     main = sum_strong[(sum_strong["experiment"] == "strong_scaling") & (sum_strong["status"] == "OK")]
@@ -331,14 +331,14 @@ def plot_fig2_strong_scaling(sum_strong: pd.DataFrame):
 
     fig.suptitle(
         "Apache Spark 2D-Block (g=4) Strong Scaling on Local Multi-Worker Docker Cluster (N=5, 2 Warm-ups)",
-        fontsize=12, fontweight="bold", y=1.02,
+        fontsize=12, fontweight="bold", y=0.98,
     )
-    fig.tight_layout()
+    fig.tight_layout(rect=[0, 0, 1, 0.92])
     save_fig(fig, "fig2_strong_scaling")
 
 
 def plot_fig3_weak_scaling(sum_weak: pd.DataFrame):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.6))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.9))
     workers_ticks = [1, 2, 4, 8]
 
     curves = [
@@ -401,14 +401,14 @@ def plot_fig3_weak_scaling(sum_weak: pd.DataFrame):
 
     fig.suptitle(
         "Iso-Work Cubic Weak Scaling $n(W) = \\mathrm{round}(n_1 W^{1/3})$ on Spark 2D-Block (g=4, N=5)",
-        fontsize=12, fontweight="bold", y=1.02,
+        fontsize=12, fontweight="bold", y=0.98,
     )
-    fig.tight_layout()
+    fig.tight_layout(rect=[0, 0, 1, 0.92])
     save_fig(fig, "fig3_weak_scaling")
 
 
 def plot_fig4_overhead_and_memory(sum_strong: pd.DataFrame):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 4.7))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.0))
 
     # Left panel: Data Transfer & Shuffle Volume (n=4096 across W=1,2,4,8)
     sub4096 = sum_strong[
@@ -466,14 +466,14 @@ def plot_fig4_overhead_and_memory(sum_strong: pd.DataFrame):
 
     fig.suptitle(
         "Spark Shuffle Data Transfer and Per-Worker Memory Footprint (Distinct Measurement Tools)",
-        fontsize=12, fontweight="bold", y=1.02,
+        fontsize=12, fontweight="bold", y=0.98,
     )
-    fig.tight_layout()
+    fig.tight_layout(rect=[0, 0, 1, 0.92])
     save_fig(fig, "fig4_overhead_and_memory")
 
 
 def plot_fig5_nonadditive_and_grid(sum_strong: pd.DataFrame, sum_grid: pd.DataFrame):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 4.7))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.0))
 
     # Left panel: Non-additive / Overlapping Timing Profile (Grouped bars — NEVER stacked!)
     sub = sum_strong[
@@ -524,9 +524,9 @@ def plot_fig5_nonadditive_and_grid(sum_strong: pd.DataFrame, sum_grid: pd.DataFr
 
     fig.suptitle(
         "Non-Additive Spark Execution Profile & 2D Block-Grid Granularity Diagnostic",
-        fontsize=12, fontweight="bold", y=1.02,
+        fontsize=12, fontweight="bold", y=0.98,
     )
-    fig.tight_layout()
+    fig.tight_layout(rect=[0, 0, 1, 0.92])
     save_fig(fig, "fig5_overhead_profile_and_grid")
 
 
